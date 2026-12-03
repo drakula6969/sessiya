@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>++VIBE · Тесты и итоговый контроль — 6 предметов</title>
+<meta name="description" content="Интерактивные тесты по шести университетским предметам: метрология, обработка сигналов, организация компьютера, сетевые протоколы, современные процессоры, встраиваемые системы. Разделены вопросы с официальной базы и составленные ИИ; раздел «Итоговый контроль» с открытыми вопросами из официальных файлов.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/winter.css?v=1">
+</head>
+<body data-page="home">
+<nav class="top">
+  <div class="nav-inner">
+    <button class="brand" data-home aria-label="На главную">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 5l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/><path d="M21 10.5V15"/></svg>
+      </span>
+      <span class="brand-name">++VIBE<small>подготовка к экзаменам</small></span>
+    </button>
+    <div class="nav-right">
+      <span class="pill" title="Сколько вопросов вы уже решили на этом устройстве">Решено: <b id="statSolved">0</b></span>
+      <span class="pill" title="Точность ваших ответов">Точность: <b id="statAccuracy">—</b></span>
+      <button class="icon-btn" id="resetStats" title="Сбросить статистику на этом устройстве" aria-label="Сбросить статистику">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1.2 13.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 6"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="screen-home" class="wrap">
+  <header class="hero">
+    <span class="hero-kicker"><span class="dot"></span><span id="kickerStats">6 предметов · … вопросов</span></span>
+    <h1 class="hero-title">Сдай сессию<br><span class="grad">уверенно и красиво</span></h1>
+    <p class="hero-sub">Тесты по университетским предметам. <b>Случайный порядок вопросов и вариантов при каждом запуске</b>, режимы <b>«Практика»</b> с мгновенным разбором и <b>«Экзамен»</b> на время. У каждого вопроса видно, откуда он: <b>«С базы»</b> (официальный тест) или <b>«ИИ»</b> — и можно тренироваться только одним источником. Ниже — раздел <b>«Итоговый контроль»</b> с открытыми вопросами из официальных файлов.</p>
+  </header>
+
+  <section class="panel" aria-label="Настройки теста">
+    <div class="panel-label">Предмет</div>
+    <div class="chip-row" id="subjectChips"></div>
+
+    <div class="seg-row">
+      <div class="seg-col">
+        <div class="panel-label">Режим</div>
+        <div class="seg" id="modeSeg">
+          <button data-mode="practice" class="active">Практика<small>сразу виден разбор</small></button>
+          <button data-mode="exam">Экзамен<small>секрет до конца теста</small></button>
+        </div>
+      </div>
+      <div class="seg-col">
+        <div class="panel-label">Вопросов в тесте</div>
+        <div class="count-grid" id="countGrid">
+          <button data-count="10">10<small>быстро</small></button>
+          <button data-count="20" class="active">20<small>стандарт</small></button>
+          <button data-count="30">30<small>серьёзно</small></button>
+          <button data-count="all">Всё<small>марафон</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-label">Источник вопросов</div>
+    <div class="chip-row" id="sourceSeg"></div>
+
+    <button class="start-btn" id="startBtn">Начать тренировку →</button>
+    <div class="start-meta" id="startMeta">20 вопросов · Практика · Все предметы</div>
+  </section>
+
+  <div class="section-head">
+    <h2>Предметы и ваш прогресс</h2>
+    <span>Нажмите на карточку, чтобы тренировать только её</span>
+  </div>
+  <div class="subject-grid" id="subjectGrid"></div>
+
+  <div class="section-head">
+    <h2>Итоговый контроль — открытые вопросы</h2>
+    <span>Из официальных файлов ИК ОСИ и Встроенные системы · ответов в файлах нет</span>
+  </div>
+  <div class="essay-grid" id="essayGrid"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div><b>++VIBE</b> — тренажёр по лекциям университета. Данные сохраняются только в вашем браузере (localStorage), никуда не отправляются.</div>
+    <div class="foot-note">Метка «С базы» — вопрос из официального файла (КТЕ Р2023/24 · Системы и обработка сигналов · МСиС · Организация компьютера · ИК ОСИ · Встроенные системы). Метка «ИИ» — вопрос, составленный ассистентом. Раздел «Итоговый контроль»: ИК ОСИ (138) и Встроенные системы (100) — ответы в файлах не приведены.</div>
+  </div>
+</footer>
+
+<script src="data/manifest.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+<script src="assets/winter.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* ==========================================================================
+   ++VIBE · «Зимняя сказка» — сезонное оформление
+   Снегопад, звёзды, сияние, гирлянда и Санта в санях.
+   Всё декоративное: слои под контентом, pointer-events:none,
+   тексты вопросов и вариантов никогда не перекрываются.
+   Кнопка ❄ в шапке выключает снег и анимации (запоминается).
+   ========================================================================== */
+
+:root{
+  --snow:#eaf6ff;
+  --ice:#9fd9ff;
+  --ice-dim:rgba(159,217,255,.38);
+  --gold:#ffd36e;
+}
+
+/* ---------- ночное небо вместо плоского фона ---------- */
+body{
+  background:
+    radial-gradient(1200px 680px at 50% -22%, rgba(64,110,190,.34), transparent 64%),
+    radial-gradient(900px 560px at -12% -22%, rgba(72,52,158,.40), transparent 62%),
+    radial-gradient(820px 560px at 112% 118%, rgba(14,86,124,.44), transparent 62%),
+    linear-gradient(180deg,#060b18 0%,#070b16 46%,#050a14 100%);
+  background-attachment:fixed;
+}
+
+/* ---------- слой декора (под контентом) ---------- */
+.winter-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
+main,footer.foot{position:relative;z-index:2}
+html.winter-off .winter-layer{display:none}
+
+/* ---------- полярное сияние ---------- */
+.wl-aurora{position:absolute;inset:0;overflow:hidden;opacity:.95}
+.wl-aurora::before,.wl-aurora::after{
+  content:"";position:absolute;border-radius:50%;will-change:transform;
+  width:150vmax;height:72vmax;left:-40vmax;top:-44vmax;
+  background:radial-gradient(closest-side,rgba(94,240,206,.17),rgba(94,240,206,.06) 46%,transparent 72%);
+  animation:wlDrift 46s ease-in-out infinite alternate;
+}
+.wl-aurora::after{
+  left:auto;right:-46vmax;top:-34vmax;width:124vmax;height:64vmax;
+  background:radial-gradient(closest-side,rgba(140,120,255,.19),rgba(120,150,255,.07) 46%,transparent 72%);
+  animation-duration:62s;animation-direction:alternate-reverse;
+}
+@keyframes wlDrift{
+  from{transform:translate3d(-6vw,0,0) rotate(-6deg)}
+  to{transform:translate3d(9vw,4vh,0) rotate(4deg)}
+}
+
+/* ---------- звёзды ---------- */
+.wl-stars{position:absolute;inset:0}
+.wl-stars i{position:absolute;border-radius:50%;background:#eaf6ff;
+  box-shadow:0 0 6px rgba(190,230,255,.85);animation:wlTwinkle var(--t,4s) ease-in-out infinite;
+  animation-delay:var(--d,0s)}
+@keyframes wlTwinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+/* ---------- заснеженные холмы и ёлки внизу ---------- */
+.wl-hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(30vh,260px);
+  display:block;opacity:.9}
+
+/* ---------- снег ---------- */
+.wl-snow,.wl-snow-front{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wl-snow-front{position:fixed;z-index:3;pointer-events:none;opacity:.55}
+
+/* ---------- Санта ---------- */
+.wl-santa{position:absolute;top:10vh;left:0;width:clamp(168px,21vw,280px);opacity:0;
+  will-change:transform;transform:translate3d(-40vw,0,0);
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+.wl-santa.is-flying{animation:wlFly 16s linear forwards}
+@keyframes wlFly{
+  0%{opacity:0;transform:translate3d(-34vw,0,0) rotate(-2.5deg)}
+  7%{opacity:.96}
+  50%{transform:translate3d(46vw,-18px,0) rotate(1.4deg)}
+  93%{opacity:.96}
+  100%{opacity:0;transform:translate3d(126vw,9px,0) rotate(-1.6deg)}
+}
+
+/* ---------- гирлянда под шапкой ---------- */
+.wl-garland{position:fixed;left:0;right:0;top:61px;height:34px;z-index:49;
+  pointer-events:none;overflow:hidden}
+.wl-garland i{position:absolute;border-radius:50% 50% 42% 42%;background:var(--c,#ffd36e);
+  box-shadow:0 0 8px var(--c,#ffd36e),0 0 18px var(--c,#ffd36e);
+  animation:wlGlow 3.8s ease-in-out infinite;transform-origin:50% 0}
+@keyframes wlGlow{0%,100%{opacity:.3;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.25)}}
+html.winter-off .wl-garland{display:none}
+
+/* ---------- лента «Зимняя сказка» ---------- */
+.wl-ribbon{position:relative;display:flex;width:max-content;margin:0 auto 18px;
+  align-items:center;gap:10px;padding:8px 17px 8px 14px;border-radius:999px;overflow:hidden;
+  border:1px solid var(--ice-dim);
+  background:linear-gradient(100deg,rgba(159,217,255,.15),rgba(167,139,250,.13) 55%,rgba(94,240,206,.11));
+  color:#dcefff;font-size:11.5px;font-weight:800;letter-spacing:2.1px;text-transform:uppercase;
+  box-shadow:0 8px 30px rgba(60,130,220,.18),inset 0 1px 0 rgba(255,255,255,.16)}
+.wl-ribbon svg{width:15px;height:15px;flex-shrink:0;color:#c9ecff}
+.wl-ribbon::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:55%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
+  animation:wlShine 7s ease-in-out infinite}
+@keyframes wlShine{0%,68%{left:-70%}100%{left:135%}}
+html.winter-off .wl-ribbon{display:none}
+
+/* ---------- морозные акценты на существующей теме ---------- */
+nav.top{background:linear-gradient(180deg,#0a1428 0%,#0a0f20 100%);
+  border-bottom:1px solid rgba(159,217,255,.14)}
+nav.top::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(214,240,255,.55),transparent);opacity:.5}
+.brand-mark{background:linear-gradient(135deg,#8fd8ff,#7c6cff 55%,#5ff0d0);
+  box-shadow:0 4px 20px rgba(120,190,255,.4)}
+.hero-kicker{border-color:var(--ice-dim);
+  background:linear-gradient(90deg,rgba(159,217,255,.16),rgba(167,139,250,.12));color:#d7ecff}
+.hero-kicker .dot{background:#bfe6ff;box-shadow:0 0 12px #bfe6ff}
+.hero-sub{color:#93a2c4}
+.grad{background:linear-gradient(100deg,#eef7ff 0%,#a9d4ff 30%,#8fd8ff 62%,#cbb8ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:gradShift 9s ease-in-out infinite alternate}
+.panel{background:linear-gradient(160deg,rgba(226,244,255,.06),rgba(255,255,255,.022) 62%,rgba(159,217,255,.035));
+  border-color:rgba(178,222,255,.20);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(200,235,255,.11)}
+.question-card{position:relative;overflow:hidden;
+  background:linear-gradient(165deg,rgba(230,246,255,.062),rgba(255,255,255,.024));
+  border-color:rgba(178,222,255,.20);
+  box-shadow:0 22px 55px rgba(0,0,0,.45),inset 0 1px 0 rgba(200,235,255,.10)}
+.question-card::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,235,255,.6),transparent)}
+.result-hero{border-color:rgba(178,222,255,.20);
+  box-shadow:0 22px 55px rgba(0,0,0,.45),inset 0 1px 0 rgba(200,235,255,.10)}
+.side-block{background:rgba(226,244,255,.042);border-color:rgba(178,222,255,.14)}
+.section-head h2::before{content:"❄ ";color:#9fd9ff;font-weight:400;opacity:.75}
+.foot{border-top:1px solid rgba(159,217,255,.13);
+  background:linear-gradient(180deg,rgba(6,11,24,.55),rgba(4,8,18,.88))}
+
+/* ---------- кнопка-снежинка в шапке ---------- */
+.brand-mark{position:relative}
+.brand-mark svg.wl-hat{position:absolute;top:-8px;right:-10px;width:23px;height:auto;
+  transform:rotate(12deg);filter:drop-shadow(0 2px 5px rgba(0,0,0,.5));pointer-events:none}
+.winter-toggle{color:#bfe6ff;border-color:rgba(159,217,255,.32);background:rgba(159,217,255,.07)}
+.winter-toggle:hover{color:#fff;border-color:rgba(159,217,255,.55);background:rgba(159,217,255,.14)}
+.winter-toggle[aria-pressed="false"]{color:var(--muted2);border-color:var(--line);background:var(--card)}
+.winter-toggle svg{width:18px;height:18px;display:block;transition:transform .6s ease}
+.winter-toggle:hover svg{transform:rotate(90deg)}
+
+/* ---------- во время теста декор тише ---------- */
+html[data-winter-mode="quiz"] .wl-snow{opacity:.75}
+html[data-winter-mode="quiz"] .wl-hills{opacity:.45}
+html[data-winter-mode="quiz"] .wl-aurora{opacity:.6}
+html[data-winter-mode="quiz"] .wl-garland{opacity:.6}
+html[data-winter-mode="essay"] .wl-hills{opacity:.55}
+
+/* ---------- отключение анимаций ---------- */
+html.winter-off .grad{animation:none;background-position:35% 50%}
+html.winter-off .hero-kicker .dot{animation:none}
+html.winter-off .wl-ribbon::after{display:none}
+html.winter-off .wl-snow-front{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .wl-aurora::before,.wl-aurora::after,.wl-ribbon::after,
+  .grad,.hero-kicker .dot,.wl-stars i{animation:none}
+  .wl-santa{display:none}
+}
+
+@media (max-width:760px){
+  .wl-garland{display:none}
+  .wl-santa{width:172px}
+  .wl-ribbon{font-size:10px;letter-spacing:1.5px;padding:7px 13px}
+  .section-head h2::before{content:""}
+  .wl-hills{height:min(22vh,170px)}
+}
+
+@media print{
+  .winter-layer,.wl-garland,.wl-ribbon{display:none!important}
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>++VIBE · Итоговый контроль — открытые вопросы</title>
+<meta name="description" content="Открытые вопросы для итогового контроля из официальных файлов: ИК ОСИ по обработке сигналов и изображений и Встроенные системы. Ответов в файлах нет — самопроверка.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/winter.css?v=1">
+</head>
+<body data-page="essay">
+<nav class="top">
+  <div class="nav-inner">
+    <button class="brand" data-home aria-label="На главную">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 5l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/><path d="M21 10.5V15"/></svg>
+      </span>
+      <span class="brand-name">++VIBE<small>подготовка к экзаменам</small></span>
+    </button>
+    <div class="nav-right">
+      <span class="pill" title="Сколько вопросов вы уже решили на этом устройстве">Решено: <b id="statSolved">0</b></span>
+      <span class="pill" title="Точность ваших ответов">Точность: <b id="statAccuracy">—</b></span>
+      <button class="icon-btn" id="resetStats" title="Сбросить статистику на этом устройстве" aria-label="Сбросить статистику">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1.2 13.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 6"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap quiz-page">
+  <div class="essay-shell" id="essayShell" hidden>
+    <div class="essay-topbar">
+      <div class="quiz-meta">
+        <span class="q-badge" id="essaySubject">Итоговый контроль</span>
+        <span class="q-mode">С базы · ИК</span>
+      </div>
+      <div class="quiz-counter"><b id="essayIndex">1</b> / <span id="essayTotal">138</span></div>
+      <button class="quit-btn" id="essayQuitBtn">← Выйти</button>
+    </div>
+    <div class="progress"><div class="progress-fill" id="essayProgress"></div></div>
+
+    <div class="question-card" id="essayCard">
+      <div class="q-tags">
+        <span class="tag tag-src" data-s="base">С базы · ИК</span>
+        <span class="tag tag-topic">Итоговый контроль</span>
+      </div>
+      <h2 class="q-text" id="essayText">Вопрос</h2>
+      <div class="essay-hint"><b>Ответов в официальном файле нет.</b> Сначала ответьте вслух или письменно, потом отметьте, знали ли вы материал. Отметки сохраняются в этом браузере.</div>
+      <div class="essay-nav">
+        <button class="essay-btn" id="essayPrevBtn">← Назад</button>
+        <div class="essay-nav-mid">
+          <button class="essay-btn unknown" id="essayUnknownBtn">Не знал</button>
+          <button class="essay-btn known" id="essayKnownBtn">Знал ✓</button>
+        </div>
+        <button class="essay-btn" id="essayNextBtn">Дальше →</button>
+      </div>
+      <div class="essay-marked" id="essayMarkedInfo"></div>
+    </div>
+
+    <div class="question-card essay-summary" id="essaySummary" hidden>
+      <div class="essay-big" id="essaySummaryPct">0%</div>
+      <h2 class="result-title">Список разобран</h2>
+      <p class="result-sub" id="essaySummaryText">—</p>
+      <div class="result-actions">
+        <button class="act primary" id="essayRestartBtn">Пройти ещё раз (вопросы перемешаются)</button>
+        <button class="act" id="essayHomeBtn">На главную</button>
+        <button class="act ghost" id="essayResetBtn">Сбросить мои отметки</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-box" id="essayLoading"><div class="spin"></div>Загружаю вопросы…</div>
+  <div class="essay-picker" id="essayPicker" hidden></div>
+  <div class="quiz-error" id="essayError" hidden><b>Не удалось загрузить список.</b><br><span id="essayErrorText"></span><br><br><a href="index.html">← Вернуться на главную</a></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div><b>++VIBE</b> — тренажёр по лекциям университета. Данные сохраняются только в вашем браузере (localStorage), никуда не отправляются.</div>
+    <div class="foot-note">«Итоговый контроль»: ИК ОСИ (138) и Встроенные системы (100) — ответы в официальных файлах не приведены.</div>
+  </div>
+</footer>
+
+<script src="data/manifest.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/essay.js"></script>
+<script src="assets/winter.js?v=1" defer></script>
+</body>
+</html>

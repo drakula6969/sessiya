@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>++VIBE · Тест</title>
+<meta name="description" content="Тест по университетским предметам — вопросы с официальной базы и составленные ИИ, раздельно.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/winter.css?v=1">
+</head>
+<body data-page="quiz">
+<nav class="top">
+  <div class="nav-inner">
+    <button class="brand" data-home aria-label="На главную">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 5l9 5.5-9 5.5-9-5.5Z"/><path d="M7 12.5V17c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/><path d="M21 10.5V15"/></svg>
+      </span>
+      <span class="brand-name">++VIBE<small>подготовка к экзаменам</small></span>
+    </button>
+    <div class="nav-right">
+      <span class="pill" title="Сколько вопросов вы уже решили на этом устройстве">Решено: <b id="statSolved">0</b></span>
+      <span class="pill" title="Точность ваших ответов">Точность: <b id="statAccuracy">—</b></span>
+      <button class="icon-btn" id="resetStats" title="Сбросить статистику на этом устройстве" aria-label="Сбросить статистику">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1.2 13.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 6"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap quiz-page">
+  <div class="quiz-top">
+    <div class="quiz-meta">
+      <span class="q-badge" id="qSubject">Предмет</span>
+      <span class="q-mode" id="qMode">Практика</span>
+    </div>
+    <div class="quiz-counter"><b id="qIndex">1</b> / <span id="qTotal">20</span></div>
+    <button class="quit-btn" id="quitBtn">← Выйти</button>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="loading-box" id="loadingBox"><div class="spin"></div>Загружаю вопросы…</div>
+  <div class="quiz-error" id="errorBox" hidden><b>Не удалось загрузить вопросы.</b><br><span id="errorText"></span><br><br><a href="index.html">← Вернуться на главную</a></div>
+
+  <div class="question-card" id="questionCard" hidden>
+    <div class="q-tags">
+      <span class="tag tag-topic" id="qTopic">Тема</span>
+      <span class="tag tag-diff" id="qDiff">Сложность</span>
+      <span class="tag tag-src" id="qSource" data-s="base">С базы</span>
+    </div>
+    <h2 class="q-text" id="qText">Вопрос</h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="explanation" id="explanationBox" hidden>
+      <div class="exp-head">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4"/><path d="M12 17.5h.01"/><circle cx="12" cy="12" r="9.5"/></svg>
+        <b id="expHead">Разбор</b>
+      </div>
+      <p id="expText"></p>
+    </div>
+    <div class="quiz-footer">
+      <div class="quiz-timer" id="quizTimer" title="Сколько вы в тесте">00:00</div>
+      <button class="next-btn" id="nextBtn" disabled>Откройте варианты</button>
+    </div>
+  </div>
+</main>
+
+<script src="data/manifest.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/winter.js?v=1" defer></script>
+</body>
+</html>
